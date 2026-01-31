@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hey Abby ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 28px 22px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 360px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 16px 0 22px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+      min-width: 120px;
+    }
+
+    #yesBtn {
+      background: #00e676;
+      color: #000;
+      font-weight: 600;
+    }
+
+    #yesBtn:active {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: #ff1744;
+      color: #fff;
+    }
+
+    .hidden { display: none; }
+
+    .celebrate {
+      font-size: 1.8rem;
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: float 4s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); }
+      100% { transform: translateY(-10vh) scale(1.2); }
+    }
+
+    .prompt {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Hey Abby 💕</h1>
+    <p>I have a very important question for you…</p>
+    <h2 id="question">Will you be my Valentine? 🌹</h2>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="success">
+    <h1 class="celebrate">Yayyy! 🎉❤️</h1>
+    <p>You just made this Valentine’s Day unforgettable.</p>
+    <p>See you on Feb 14 😉</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.getElementById('card');
+    const success = document.getElementById('success');
+    const question = document.getElementById('question');
+
+    const prompts = [
+      'Are you sure? 😅',
+      'Like… really sure? 🥺',
+      'Think about it one more time 💭',
+      'This could be the best decision today 😌',
+      'Final answer? 👀'
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener('click', () => {
+      const promptText = prompts[Math.min(noCount, prompts.length - 1)];
+      question.textContent = promptText;
+      noCount++;
+
+      // Subtle movement to keep it playful on mobile
+      const x = Math.random() * 40 - 20;
+      const y = Math.random() * 40 - 20;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      card.classList.add('hidden');
+      success.classList.remove('hidden');
+      createHearts();
+    });
+
+    function createHearts() {
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+</body>
+</html>
